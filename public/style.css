@@ -80,6 +80,11 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .riwayat li { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; padding: 10px 12px; margin-bottom: 6px; border-radius: 8px; font-size: .85rem; }
 .riwayat li button { padding: 4px 12px; font-size: .8rem; }
 
+/* .tgl-wrap: teks tanggal DD/MM/YYYY terlihat; kolom tanggal asli menutupinya dengan opacity 0 (tetap bisa diketuk). */
+.tgl-wrap { position: relative; display: inline-block; padding: .2em 0; }
+.tgl-wrap input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+.tgl-wrap:focus-within { outline: 2px solid var(--amber); border-radius: 4px; }
+
 /* Cetak/PDF: kertas 75 x 105 mm tanpa margin. Tombol, riwayat, dan baris pembeli kosong disembunyikan. */
 @page { size: 75mm 105mm; margin: 0; }
 @media print {

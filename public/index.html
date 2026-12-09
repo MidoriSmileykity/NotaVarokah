@@ -33,7 +33,16 @@
       <section class="meta">
         <!-- #idNota diisi otomatis app.js (fungsi buatId). -->
         <div><span class="lbl">No. Nota</span><output id="idNota"></output></div>
-        <div class="kanan"><label class="lbl" for="tanggal">Tanggal</label><input type="date" id="tanggal"></div>
+        <div class="kanan">
+          <label class="lbl" for="tanggal">Tanggal</label>
+          <!-- #tglTampil = teks DD/MM/YYYY yang terlihat (diisi app.js, fungsi tampilTanggal).
+               #tanggal   = kolom tanggal asli, transparan di atasnya agar ketukan membuka kalender.
+               Nilai #tanggal tetap YYYY-MM-DD (dipakai riwayat dan Sheets). -->
+          <span class="tgl-wrap">
+            <output id="tglTampil"></output>
+            <input type="date" id="tanggal">
+          </span>
+        </div>
         <!-- #wrapPembeli: kalau #pembeli kosong, baris ini disembunyikan saat dicetak (class "kosong" diatur app.js). -->
         <div class="pembeli kosong" id="wrapPembeli">
           <label class="lbl" for="pembeli">Pembeli<span class="no-print"> (opsional)</span></label>
