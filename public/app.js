@@ -7,7 +7,7 @@
    - ../apps-script.gs : penerima data di Google Sheets, alamatnya diisi di SHEET_URL */
 
 // Isi dengan alamat Web App Apps Script (berakhiran /exec). Kosong = data hanya di HP.
-const SHEET_URL = "";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyvqamFYgCQv9kZeZ7f0P-5Aaj8iZvY1SvgF-LnBFlR0THRfM5LoK0jfNBzcPUf4an5nw/exec";
 // Alamat toko: tampil di layar (#alamat) dan di gambar nota. Ubah di sini saja.
 const ALAMAT = "Jl. Masjid Ciater, Ciater, Serpong, Kota Tangerang Selatan, Banten.";
 // Batas baris agar nota tetap muat di 7,5 x 10,5 cm. Jika dinaikkan, nota akan memanjang.
