@@ -8,7 +8,7 @@
 
 // Isi dengan alamat Web App Google Apps Script jika ingin data masuk ke Spreadsheet.
 // Dibiarkan kosong = data hanya tersimpan di HP (localStorage). Tidak merusak fitur lain.
-const SHEET_URL = "";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyvqamFYgCQv9kZeZ7f0P-5Aaj8iZvY1SvgF-LnBFlR0THRfM5LoK0jfNBzcPUf4an5nw/exec";
 
 // Nama "laci" penyimpanan di browser HP. Jangan diubah setelah dipakai, nanti riwayat lama tidak terbaca.
 const KEY = "nota-varokah-riwayat";
