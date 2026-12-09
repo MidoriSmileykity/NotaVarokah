@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nota Varokah</title>
+  <!-- theme-color: warna bar atas browser HP (amber logo). -->
+  <meta name="theme-color" content="#FFB000">
+  <!-- manifest: membuat app bisa "Tambahkan ke Layar Utama". Isinya ada di manifest.webmanifest. -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <!-- style.css mengatur semua tampilan; id/class di bawah ini dipakai juga oleh style.css dan app.js. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Area nota: inilah yang dicetak/di-PDF. Bagian ber-class "no-print" tidak ikut tercetak. -->
+  <main class="nota">
+    <header class="kop">
+      <img class="logo" src="icons/logo.png" alt="Logo Varokah">
+      <div>
+        <h1>Varokah</h1>
+        <p class="sub">Nota Barang &amp; Jasa</p>
+      </div>
+    </header>
+
+    <section class="meta">
+      <!-- #idNota diisi otomatis oleh app.js (fungsi buatId). -->
+      <div><span class="lbl">No. Nota</span><output id="idNota"></output></div>
+      <!-- #tanggal diisi tanggal hari ini oleh app.js, boleh diubah. -->
+      <div><label class="lbl" for="tanggal">Tanggal</label><input type="date" id="tanggal"></div>
+    </section>
+
+    <table>
+      <thead>
+        <tr><th>Nama Barang/Jasa</th><th>Qty</th><th>Harga</th><th>Jumlah</th><th class="no-print"></th></tr>
+      </thead>
+      <!-- #baris: baris barang dibuat oleh app.js (fungsi tambahBaris). -->
+      <tbody id="baris"></tbody>
+      <tfoot>
+        <!-- #total dihitung oleh app.js (fungsi hitung). -->
+        <tr><td colspan="3">Total</td><td id="total">Rp0</td><td class="no-print"></td></tr>
+      </tfoot>
+    </table>
+    <button type="button" id="tambah" class="ghost no-print">+ Tambah baris</button>
+
+    <!-- Tanda tangan: stempel memakai gambar logo yang sama, diatur transparansinya di style.css (.stempel). -->
+    <footer class="ttd">
+      <p>Hormat kami,</p>
+      <div class="cap">
+        <img class="stempel" src="icons/logo.png" alt="">
+        <span>Varokah</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Tombol aksi: perilakunya didaftarkan di app.js. -->
+  <nav class="aksi no-print">
+    <button type="button" id="baru" class="ghost">Nota baru</button>
+    <button type="button" id="simpan">Simpan</button>
+    <button type="button" id="gambar">Simpan gambar</button>
+    <button type="button" id="wa">Bagikan WhatsApp</button>
+    <button type="button" id="cetak" class="ghost">Cetak / PDF</button>
+  </nav>
+
+  <section class="riwayat no-print">
+    <h2>Riwayat nota</h2>
+    <!-- #daftar diisi app.js (fungsi tampilRiwayat) dari localStorage. -->
+    <ul id="daftar"></ul>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

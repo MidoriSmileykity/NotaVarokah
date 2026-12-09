@@ -1,0 +1,75 @@
+/* style.css - semua tampilan Nota Varokah.
+   Dipakai oleh index.html. Nama class/id di sini harus sama dengan di index.html dan app.js
+   (app.js membuat elemen baris dengan class .nama .qty .harga .jumlah .hapus). */
+
+/* Warna diambil dari logo. Ubah di sini, seluruh tampilan ikut berubah. */
+:root { --amber: #FFB000; --ink: #1b1b1b; --abu: #8a8a8a; --garis: #e6e6e6; }
+
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px; background: #eeeeee; color: var(--ink);
+       font-family: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
+
+/* Kertas nota: garis amber di atas sebagai aksen. */
+.nota { max-width: 640px; margin: 0 auto; background: #fff; padding: 24px 20px 28px;
+        border-top: 6px solid var(--amber); border-radius: 4px 4px 14px 14px;
+        box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+
+.kop { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.logo { width: 64px; height: 64px; }
+h1 { margin: 0; font-size: 1.7rem; letter-spacing: .02em; }
+.sub { margin: 2px 0 0; color: var(--abu); font-size: .9rem; }
+
+.meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        padding: 10px 0; border-block: 1px solid var(--garis); margin-bottom: 14px; }
+.lbl { display: block; font-size: .75rem; color: var(--abu); }
+output { font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: .78rem; color: var(--abu); font-weight: 500;
+     padding: 6px 4px; border-bottom: 2px solid var(--ink); }
+td { padding: 4px; border-bottom: 1px solid var(--garis); vertical-align: middle; }
+th:nth-child(2), td:nth-child(2) { width: 14%; }
+th:nth-child(3), td:nth-child(3) { width: 24%; }
+th:nth-child(4), td:nth-child(4) { width: 24%; text-align: right; }
+th:nth-child(5), td:nth-child(5) { width: 32px; }
+td input { width: 100%; border: 0; background: transparent; font: inherit; padding: 6px 2px; }
+td input:focus, #tanggal:focus { outline: 2px solid var(--amber); border-radius: 4px; }
+tfoot td { border-bottom: 3px solid var(--amber); font-weight: 700; padding-top: 10px; }
+tfoot td:last-of-type, #total { text-align: right; }
+
+/* Tombol. .ghost = tombol polos, tanpa .ghost = tombol amber. */
+button { font: inherit; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer;
+         background: var(--amber); color: var(--ink); font-weight: 600; }
+button.ghost { background: transparent; border: 1px solid var(--ink); }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.hapus { padding: 2px 8px; background: transparent; color: var(--abu); font-size: 1.2rem; }
+#tambah { margin-top: 10px; padding: 6px 14px; font-size: .9rem; }
+
+/* Tanda tangan + stempel basah:
+   opacity rendah + multiply (menyatu dengan kertas) + miring + blur tipis = efek tinta stempel. */
+.ttd { margin-top: 28px; text-align: right; }
+.ttd p { margin: 0; }
+.cap { position: relative; display: inline-block; min-width: 160px; text-align: center;
+       padding-top: 78px; font-weight: 600; border-bottom: 1px solid var(--ink); }
+.stempel { position: absolute; left: 50%; top: -14px; width: 120px; height: 120px;
+           transform: translateX(-50%) rotate(-9deg);
+           opacity: .28; mix-blend-mode: multiply; filter: blur(.4px) contrast(1.1);
+           pointer-events: none; }
+
+.aksi { max-width: 640px; margin: 14px auto; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+.riwayat { max-width: 640px; margin: 0 auto 24px; }
+.riwayat h2 { font-size: 1rem; }
+.riwayat ul { list-style: none; padding: 0; margin: 0; }
+.riwayat li { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+              background: #fff; padding: 10px 12px; margin-bottom: 6px; border-radius: 8px; font-size: .9rem; }
+.riwayat li button { padding: 4px 12px; font-size: .8rem; }
+
+/* Saat dicetak: sembunyikan tombol/riwayat dan tampilkan nota polos. Warna amber tetap tercetak. */
+@media print {
+  body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print { display: none !important; }
+  .nota { box-shadow: none; max-width: none; }
+  input::placeholder { color: transparent; }
+  input[type=number]::-webkit-inner-spin-button { display: none; }
+}
