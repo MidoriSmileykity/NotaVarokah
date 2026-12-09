@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- noindex: minta mesin pencari tidak menampilkan halaman ini. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nota Varokah</title>
+  <meta name="theme-color" content="#FFB000">
+  <!-- manifest: membuat app bisa dipasang di layar utama HP (isinya di manifest.webmanifest). -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <!-- style.css: semua tampilan. Id/class di bawah ini juga dipakai style.css dan app.js. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- .kertas = pembungkus berukuran proporsi 7,5 x 10,5 cm. Ukuran huruf di dalamnya ikut mengecil/membesar
+       mengikuti lebar kertas (lihat style.css), jadi tampilan layar dan hasil cetak sama proporsinya. -->
+  <div class="kertas">
+    <main class="nota">
+      <header class="kop">
+        <img class="logo" src="icons/logo.png" alt="Logo Varokah">
+        <div>
+          <h1>Varokah</h1>
+          <p class="sub">Nota Barang &amp; Jasa</p>
+          <!-- #alamat diisi app.js dari konstanta ALAMAT (satu sumber untuk layar dan gambar). -->
+          <p class="alamat" id="alamat"></p>
+        </div>
+      </header>
+
+      <section class="meta">
+        <!-- #idNota diisi otomatis app.js (fungsi buatId). -->
+        <div><span class="lbl">No. Nota</span><output id="idNota"></output></div>
+        <div class="kanan"><label class="lbl" for="tanggal">Tanggal</label><input type="date" id="tanggal"></div>
+        <!-- #wrapPembeli: kalau #pembeli kosong, baris ini disembunyikan saat dicetak (class "kosong" diatur app.js). -->
+        <div class="pembeli kosong" id="wrapPembeli">
+          <label class="lbl" for="pembeli">Pembeli<span class="no-print"> (opsional)</span></label>
+          <input type="text" id="pembeli" maxlength="32" placeholder="Nama pembeli" autocomplete="off">
+        </div>
+      </section>
+
+      <table>
+        <thead>
+          <tr><th>Nama Barang/Jasa</th><th>Qty</th><th>Harga <small>(Rp)</small></th><th>Jumlah <small>(Rp)</small></th><th class="no-print"></th></tr>
+        </thead>
+        <!-- #baris: baris barang dibuat app.js (tambahBaris). Maksimal 6 baris supaya muat di 7,5 x 10,5 cm. -->
+        <tbody id="baris"></tbody>
+        <tfoot>
+          <tr><td colspan="2">Total</td><td colspan="2" id="total">Rp0</td><td class="no-print"></td></tr>
+        </tfoot>
+      </table>
+      <button type="button" id="tambah" class="ghost no-print">+ Tambah baris</button>
+
+      <!-- Tanda tangan di atas stempel: keduanya memakai blend "multiply" di style.css agar menyatu dengan kertas.
+           File gambar: icons/logo.png (stempel) dan icons/ttd.png (tanda tangan). -->
+      <footer class="ttd">
+        <p>Hormat kami,</p>
+        <div class="cap">
+          <img class="stempel" src="icons/logo.png" alt="">
+          <img class="tanda" src="icons/ttd.png" alt="Tanda tangan">
+          <span>Varokah</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Tombol aksi. Perilakunya didaftarkan di app.js (bagian "Pendaftaran event"). Tombol ikon memakai aria-label untuk pembaca layar. -->
+  <nav class="aksi no-print">
+    <button type="button" id="baru" class="ikon" aria-label="Nota baru" title="Nota baru">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button type="button" id="simpan">Simpan</button>
+    <button type="button" id="wa" class="ikon wa" aria-label="Bagikan ke WhatsApp" title="Bagikan ke WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8.5 8.5 0 0 0-7.3 12.9L3.5 20.5l4.7-1.2A8.5 8.5 0 1 0 12 3z"/><path d="M9.2 8.6c-.3 2.6 2.6 5.8 5.8 6.2l1-1.4-1.9-1-.9.8a4 4 0 0 1-2-2l.8-.9-1-1.9z"/></svg>
+    </button>
+    <button type="button" id="cetak" class="ikon" aria-label="Cetak / PDF" title="Cetak / PDF">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>
+    </button>
+  </nav>
+  <!-- #status: pesan singkat (diisi app.js fungsi info). -->
+  <p id="status" class="status no-print" role="status"></p>
+
+  <section class="riwayat no-print">
+    <h2>Riwayat nota</h2>
+    <ul id="daftar"></ul>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
