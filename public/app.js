@@ -10,7 +10,8 @@
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyvqamFYgCQv9kZeZ7f0P-5Aaj8iZvY1SvgF-LnBFlR0THRfM5LoK0jfNBzcPUf4an5nw/exec";
 // Alamat toko: tampil di layar (#alamat) dan di gambar nota. Ubah di sini saja.
 const ALAMAT = "Jl. Masjid Ciater, Ciater, Serpong, Kota Tangerang Selatan, Banten.";
-const WEBSITE ="jasavarokah.my.id"
+// Website: tampil di kop layar (#website) dan di gambar nota. Ubah di sini saja.
+const WEBSITE = "jasavarokah.my.id";
 // Batas baris agar nota tetap muat di 7,5 x 10,5 cm. Jika dinaikkan, nota akan memanjang.
 const MAKS_BARIS = 6;
 
@@ -138,7 +139,7 @@ async function gambarNota(n) {
   };
   const alamat = bungkus(ALAMAT, 574, `19px ${F}`);
   const rows = n.items.map((i) => ({ ...i, baris: bungkus(i.nama, 300, `24px ${F}`) }));
-  const yKop = 114 + (alamat.length - 1) * 22 + 16;      // garis bawah kop
+  const yKop = 114 + alamat.length * 22 + 16;             // garis bawah kop (alamat + 1 baris website)
   const yAfter = n.pembeli ? yKop + 112 : yKop + 72;      // garis bawah blok No./Tanggal/Pembeli
   const yRow0 = yAfter + 44;                              // awal baris barang
   const yR = yRow0 + rows.reduce((s, r) => s + r.baris.length * 30 + 14, 0); // akhir baris barang
@@ -161,6 +162,7 @@ async function gambarNota(n) {
   teks("Varokah", 140, 66, `bold 44px ${F}`, INK);
   teks("Nota Barang & Jasa", 140, 90, `18px ${F}`, ABU);
   alamat.forEach((t, k) => teks(t, 140, 114 + k * 22, `19px ${F}`, ABU));
+  teks(WEBSITE, 140, 114 + alamat.length * 22, `19px ${F}`, ABU);   // baris website tepat di bawah alamat
   garis(yKop, 2, "#e6e6e6");
 
   // No. nota, tanggal, pembeli
@@ -326,6 +328,7 @@ window.addEventListener("online", kirimAntrian);               // internet kemba
 
 /* ---------- Mulai ---------- */
 $("#alamat").textContent = ALAMAT;
+$("#website").textContent = WEBSITE;
 notaBaru();
 tampilRiwayat();
 kirimAntrian();
