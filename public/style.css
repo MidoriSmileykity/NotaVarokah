@@ -65,7 +65,8 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
    Stempel: opacity rendah + multiply + miring + blur tipis = efek tinta. Tanda tangan: lebih pekat, juga multiply. */
 .ttd { margin-top: auto; padding-top: .8em; text-align: right; }
 .ttd p { margin: 0; font-size: .92em; }
-.cap { position: relative; display: inline-block; width: 10em; height: 9.6em; text-align: center; }
+.cap { position: relative; display: inline-block; width: 10em; height: 10.8em; text-align: center; }
+.cap small { display: block; font-weight: 400; font-size: .85em; color: var(--abu); }
 .stempel { position: absolute; left: 50%; top: .6em; width: 7.9em; transform: translateX(-50%) rotate(-9deg);
            opacity: .28; mix-blend-mode: multiply; filter: blur(.3px) contrast(1.1); pointer-events: none; }
 .tanda { position: absolute; left: 50%; top: 1.7em; width: 7em; transform: translateX(-50%) rotate(-4deg);
