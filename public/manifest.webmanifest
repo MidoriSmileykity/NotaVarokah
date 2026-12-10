@@ -1,7 +1,7 @@
 {
-  "name": "Nota Varokah",
+  "name": "Varokah Nota",
   "short_name": "Nota",
-  "description": "Pembuat nota Jasa Varokah",
+  "description": "Pembuat nota - Varokah",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
