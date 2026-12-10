@@ -2,7 +2,7 @@
    Didaftarkan oleh app.js (baris paling bawah). Harus satu folder dengan index.html. */
 
 // NAIKKAN angka versi setiap kali kamu mengubah file lain, supaya HP mengunduh versi baru.
-const CACHE = "nota-varokah-v5";
+const CACHE = "nota-varokah-v1.1";
 
 // File yang disimpan di HP. Nama harus sama persis dengan file di repository.
 const FILES = [
