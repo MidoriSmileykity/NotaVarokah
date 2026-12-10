@@ -215,6 +215,7 @@ async function gambarNota(n) {
   g.restore();
   g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.moveTo(W - M - 240, yS + 232); g.lineTo(W - M, yS + 232); g.stroke();
   teks("Fiqih Wijaya", cx, yS + 262, `bold 22px ${F}`, INK, "center");
+  teks("0896-5408-2548", cx, yS + 262, ${F}`, INK, "center");
 
   // JPG kualitas 0.82: ukuran kecil, teks tetap jelas. Mau lebih kecil lagi: turunkan angka (jangan di bawah ~0.6).
   return new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.82));
