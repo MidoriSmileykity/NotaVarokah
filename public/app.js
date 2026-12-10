@@ -4,7 +4,7 @@
    - style.css  : class .nama .qty .harga .jumlah .hapus yang dibuat di sini memakai gayanya
    - icons/logo.png & icons/ttd.png : logo, stempel, dan tanda tangan di gambar nota (fungsi gambarNota)
    - sw.js      : didaftarkan di baris paling bawah (offline + 404 untuk alamat file)
-   - ../apps-script.gs : penerima data di Google Sheets, alamatnya diisi di SHEET_URL */
+   - ../apps-script.gs : penerima data di Google Sheets, alamatnya diisi di SHEET_URL. */
 
 // Isi dengan alamat Web App Apps Script (berakhiran /exec). Kosong = data hanya di HP.
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyvqamFYgCQv9kZeZ7f0P-5Aaj8iZvY1SvgF-LnBFlR0THRfM5LoK0jfNBzcPUf4an5nw/exec";
