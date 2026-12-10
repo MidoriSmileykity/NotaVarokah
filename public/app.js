@@ -144,8 +144,8 @@ async function gambarNota(n) {
   const yRow0 = yAfter + 44;                              // awal baris barang
   const yR = yRow0 + rows.reduce((s, r) => s + r.baris.length * 30 + 14, 0); // akhir baris barang
    
-  const H = Math.max(1050, yR + 400);                     // minimal 10,5 cm; memanjang jika isi banyak
-  const yS = H - 300;                                     // awal blok tanda tangan (menempel di bawah)
+  const H = Math.max(1050, yR + 426);                     // minimal 10,5 cm; memanjang jika isi banyak
+  const yS = H - 326;                                   // awal blok tanda tangan (menempel di bawah)
 
   // Pass 2: menggambar.
   const c = document.createElement("canvas"); c.width = W; c.height = H;
@@ -215,7 +215,7 @@ async function gambarNota(n) {
   g.restore();
   g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.moveTo(W - M - 240, yS + 232); g.lineTo(W - M, yS + 232); g.stroke();
   teks("Fiqih Wijaya", cx, yS + 262, `bold 22px ${F}`, INK, "center");
-  teks("0896-5408-2548", cx, yS + 262, ${F}`, INK, "center");
+  teks("0896-5408-2548", cx, yS + 288, `20px ${F}`, ABU, "center");
 
   // JPG kualitas 0.82: ukuran kecil, teks tetap jelas. Mau lebih kecil lagi: turunkan angka (jangan di bawah ~0.6).
   return new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.82));
