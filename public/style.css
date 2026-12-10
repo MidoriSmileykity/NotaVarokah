@@ -20,7 +20,8 @@ body { margin: 0; padding: 12px; background: #eee; color: var(--ink);
 .logo { width: 3.5em; height: 3.5em; flex: none; }
 h1 { margin: 0; font-size: 1.83em; line-height: 1.1; }
 .sub { margin: .1em 0 0; font-size: .75em; color: var(--abu); }
-.alamat { margin: .2em 0 0; font-size: .79em; line-height: 1.2; color: var(--abu); }
+.alamat { margin: .2em 0 0; font-size: .75em; line-height: 1.2; color: var(--abu); }
+.website { margin: .3em 0 0; font-size: .75em; line-height: 1.2; color: var(--abu); }
 
 .meta { display: grid; grid-template-columns: 1fr auto; gap: .3em .8em; padding: .5em 0; border-bottom: 1px solid var(--garis); }
 .pembeli { grid-column: 1 / -1; }
